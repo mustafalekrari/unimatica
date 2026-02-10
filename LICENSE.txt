@@ -1,0 +1,24 @@
+LICENCE D'UTILISATION - UNIMASTOCK
+
+Copyright (c) 2024 UNIMATICA
+
+Ce logiciel est fourni "tel quel", sans garantie d'aucune sorte.
+
+UNIMATICA accorde à l'utilisateur final une licence non exclusive 
+pour utiliser ce logiciel conformément aux termes suivants :
+
+1. UTILISATION AUTORISÉE
+   - Installation sur les ordinateurs de l'entreprise cliente
+   - Utilisation pour la gestion de stock pneumatique
+   - Modification des données dans le cadre de l'utilisation normale
+
+2. RESTRICTIONS
+   - Interdiction de redistribution du logiciel
+   - Interdiction de rétro-ingénierie
+   - Interdiction d'utilisation commerciale par des tiers
+
+3. SUPPORT
+   - Support technique fourni par UNIMATICA
+   - Mises à jour incluses pendant la période de maintenance
+
+Pour toute question, contactez UNIMATICA.

@@ -1,0 +1,99 @@
+========================================
+  DÉPLOIEMENT RAPIDE - UnimaStock v1.0.0
+========================================
+
+📦 FICHIER À TRANSFÉRER SUR WINDOWS
+====================================
+Nom: UnimaStock-v1.0.0-Windows-Deploy.tar.gz
+Taille: 44 MB
+Checksum: 8262bfb12bf35bc79b60a8969d2f9e1a67745175cc860b2629cc729e40e22572
+
+
+🚀 ÉTAPES RAPIDES
+==================
+
+1. TRANSFÉRER LE FICHIER
+   - Copiez "UnimaStock-v1.0.0-Windows-Deploy.tar.gz" sur Windows
+   - Via USB, réseau, ou email
+
+2. EXTRAIRE LE PACKAGE
+   - Installez 7-Zip: https://www.7-zip.org/
+   - Clic droit > 7-Zip > Extraire ici
+   - Extraire à nouveau le fichier .tar
+
+3. CRÉER L'INSTALLATEUR (Optionnel)
+   - Installez Inno Setup: https://jrsoftware.org/isdl.php
+   - Ouvrez "UnimaStock-Setup.iss"
+   - Cliquez "Build" > "Compile"
+   - L'installateur sera dans le dossier "Output"
+
+4. INSTALLER
+   Option A: Double-cliquez sur "UnimaStock-Setup.exe" (si créé)
+   Option B: Double-cliquez sur "run-windows.bat"
+
+5. PREMIÈRE CONNEXION
+   Utilisateur: admin
+   Mot de passe: admin123
+   ⚠️ Changez le mot de passe après connexion!
+
+
+📋 CONTENU DU PACKAGE
+======================
+✅ Application complète (44 MB)
+✅ Base de données SQLite
+✅ Scripts de lancement Windows
+✅ Script d'installation Java
+✅ Script Inno Setup pour créer l'installateur
+✅ Configuration des factures
+✅ Documentation complète
+✅ Exemples et données de test
+
+
+🆕 NOUVELLES FONCTIONNALITÉS v1.0.0
+====================================
+✨ Statistiques Mensuelles avec navigation
+✨ Statistiques Annuelles
+✨ Bilan Total global
+✨ Système de facturation PDF
+✨ Gestion des achats et ventes
+✨ Historique complet
+✨ Configuration personnalisable
+
+
+⚙️ CONFIGURATION REQUISE
+=========================
+- Windows 10/11 (64-bit)
+- Java 17 ou supérieur
+- 4 GB RAM minimum
+- 500 MB d'espace disque
+
+
+📖 DOCUMENTATION COMPLÈTE
+==========================
+Consultez ces fichiers pour plus de détails:
+- GUIDE_DEPLOIEMENT_V1.0.0.md
+- NOTES_VERSION_1.0.0.md
+- README-INSTALLATION.txt (dans le package)
+
+
+🆘 BESOIN D'AIDE?
+=================
+Email: support@unimatic.com
+Documentation: Incluse dans le package
+
+
+✅ CHECKLIST
+============
+[ ] Package transféré sur Windows
+[ ] Package extrait avec 7-Zip
+[ ] Java 17+ installé
+[ ] Application lancée
+[ ] Connexion réussie
+[ ] Mot de passe changé
+[ ] Configuration des factures
+[ ] Test des statistiques
+
+
+========================================
+  Bon déploiement! 🚀
+========================================

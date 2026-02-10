@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.unimatic.unimastock.controller.LogsController"
+      spacing="15">
+    
+    <padding>
+        <Insets top="15" right="20" bottom="15" left="20"/>
+    </padding>
+    
+    <!-- En-tête -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="📊 Historique des Activités" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄 Actualiser" onAction="#actualiser" styleClass="btn-primary" prefHeight="35"/>
+    </HBox>
+    
+    <!-- Filtres -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <padding>
+            <Insets top="10" right="15" bottom="10" left="15"/>
+        </padding>
+        <Label text="Filtrer:"/>
+        <TextField fx:id="txtUtilisateur" promptText="Utilisateur" prefWidth="120" prefHeight="32"/>
+        <ComboBox fx:id="cmbModule" promptText="Module" prefWidth="120" prefHeight="32"/>
+        <TextField fx:id="txtAction" promptText="Action" prefWidth="120" prefHeight="32"/>
+        <Button text="🔍 Rechercher" onAction="#rechercher" styleClass="btn-primary" prefHeight="32"/>
+        <Button text="✖️ Réinitialiser" onAction="#reinitialiser" styleClass="btn-secondary" prefHeight="32"/>
+    </HBox>
+    
+    <!-- Statistiques -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="stats-bar">
+        <padding>
+            <Insets top="12" right="15" bottom="12" left="15"/>
+        </padding>
+        <VBox alignment="CENTER" styleClass="stat-card">
+            <Label text="Total Logs" styleClass="stat-label"/>
+            <Label fx:id="lblTotalLogs" text="0" styleClass="stat-value"/>
+        </VBox>
+    </HBox>
+    
+    <!-- Table des logs -->
+    <TableView fx:id="tableLogs" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colDate" text="Date/Heure" prefWidth="140"/>
+            <TableColumn fx:id="colUtilisateur" text="Utilisateur" prefWidth="110"/>
+            <TableColumn fx:id="colModule" text="Module" prefWidth="110"/>
+            <TableColumn fx:id="colAction" text="Action" prefWidth="130"/>
+            <TableColumn fx:id="colDetails" text="Détails" prefWidth="350"/>
+        </columns>
+    </TableView>
+</VBox>

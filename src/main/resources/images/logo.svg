@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond circulaire avec dégradé -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1565C0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Cercle de fond -->
+  <circle cx="100" cy="100" r="95" fill="url(#grad1)" />
+  
+  <!-- Lettre U stylisée (forme de conteneur/stock) -->
+  <path d="M 60 60 L 60 120 Q 60 140 80 140 L 120 140 Q 140 140 140 120 L 140 60" 
+        stroke="white" stroke-width="12" fill="none" stroke-linecap="round"/>
+  
+  <!-- Trois barres horizontales (représentant le stock/inventaire) -->
+  <rect x="70" y="75" width="60" height="8" fill="url(#grad2)" rx="4"/>
+  <rect x="70" y="95" width="60" height="8" fill="url(#grad2)" rx="4"/>
+  <rect x="70" y="115" width="60" height="8" fill="url(#grad2)" rx="4"/>
+  
+  <!-- Point d'accent -->
+  <circle cx="100" cy="150" r="6" fill="white"/>
+</svg>

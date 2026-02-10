@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.unimatic.unimastock.controller.EditeurModeleFactureController"
+      spacing="10" styleClass="main-container">
+   
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
+   <!-- Titre -->
+   <HBox alignment="CENTER_LEFT" spacing="10">
+      <Label text="🎨 Éditeur de Modèles de Factures" styleClass="page-title">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label text="👑 Admin uniquement" styleClass="admin-badge" />
+   </HBox>
+
+   <!-- Onglets -->
+   <TabPane fx:id="tabPane" VBox.vgrow="ALWAYS">
+      
+      <!-- Onglet Liste des Modèles -->
+      <Tab fx:id="tabListe" text="📋 Liste des Modèles" closable="false">
+         <VBox spacing="15">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <!-- Boutons d'action -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+               <Button fx:id="btnNouveauModele" text="➕ Nouveau Modèle" styleClass="btn-primary" />
+               <Button fx:id="btnModifierModele" text="✏️ Modifier" styleClass="btn-secondary" disable="true" />
+               <Button fx:id="btnSupprimerModele" text="🗑️ Supprimer" styleClass="btn-danger" disable="true" />
+               <Button fx:id="btnActiverModele" text="✅ Activer" styleClass="btn-success" disable="true" />
+               <Button fx:id="btnDupliquerModele" text="📋 Dupliquer" styleClass="btn-secondary" disable="true" />
+            </HBox>
+            
+            <!-- Tableau des modèles -->
+            <TableView fx:id="tableModeles" VBox.vgrow="ALWAYS" styleClass="data-table">
+               <columns>
+                  <TableColumn fx:id="colNom" text="Nom du Modèle" prefWidth="200.0" />
+                  <TableColumn fx:id="colDescription" text="Description" prefWidth="300.0" />
+                  <TableColumn fx:id="colActif" text="Statut" prefWidth="100.0" />
+                  <TableColumn fx:id="colDateCreation" text="Date de Création" prefWidth="150.0" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </VBox>
+      </Tab>
+      
+      <!-- Onglet Éditeur -->
+      <Tab fx:id="tabEditeur" text="✏️ Éditeur" closable="false">
+         <ScrollPane fitToWidth="true">
+            <VBox spacing="20">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               
+               <!-- Informations Générales -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="📝 Informations Générales" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <GridPane hgap="15" vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                     </columnConstraints>
+                     
+                     <Label text="Nom du modèle :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtNomModele" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="Description :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <TextArea fx:id="txtDescriptionModele" prefRowCount="2" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     
+                     <Label text="Modèle actif :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                     <CheckBox fx:id="chkActif" text="Utiliser comme modèle par défaut" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  </GridPane>
+               </VBox>
+               
+               <!-- Informations Entreprise -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="🏢 Informations Entreprise" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <GridPane hgap="15" vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                     </columnConstraints>
+                     
+                     <Label text="Nom de l'entreprise :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtNomEntreprise" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="Adresse :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <TextArea fx:id="txtAdresseEntreprise" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     
+                     <Label text="Téléphone :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                     <TextField fx:id="txtTelephoneEntreprise" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                     
+                     <Label text="Email :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                     <TextField fx:id="txtEmailEntreprise" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                     
+                     <Label text="Logo :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                     <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                        <TextField fx:id="txtLogoPath" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnChoisirLogo" text="📁 Parcourir" styleClass="btn-secondary" />
+                     </HBox>
+                  </GridPane>
+               </VBox>
+               
+               <!-- Informations Légales -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="📋 Informations Légales" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <GridPane hgap="15" vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200.0" />
+                     </columnConstraints>
+                     
+                     <Label text="N° RC :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtNumeroRC" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="N° IF :" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtNumeroIF" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                     
+                     <Label text="N° CNSS :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <TextField fx:id="txtNumeroCNSS" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     
+                     <Label text="N° Patente :" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                     <TextField fx:id="txtNumeroPatente" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                     
+                     <Label text="N° TVA :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                     <TextField fx:id="txtNumeroTVA" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  </GridPane>
+               </VBox>
+               
+               <!-- Options d'Affichage -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="👁️ Options d'Affichage" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <HBox spacing="30">
+                     <CheckBox fx:id="chkAfficherLogo" text="Afficher le logo" />
+                     <CheckBox fx:id="chkAfficherQRCode" text="Afficher QR Code" />
+                     <CheckBox fx:id="chkAfficherConditions" text="Afficher conditions de vente" />
+                  </HBox>
+               </VBox>
+               
+               <!-- Textes Personnalisés -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="📝 Textes Personnalisés" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <GridPane hgap="15" vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="300.0" />
+                     </columnConstraints>
+                     
+                     <Label text="Texte pied de page :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextArea fx:id="txtTextePiedPage" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="Conditions de vente :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <TextArea fx:id="txtConditionsVente" prefRowCount="4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  </GridPane>
+               </VBox>
+               
+               <!-- Mise en Forme -->
+               <VBox spacing="15" styleClass="form-section">
+                  <Label text="🎨 Mise en Forme" styleClass="section-title">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <GridPane hgap="15" vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" />
+                     </columnConstraints>
+                     
+                     <Label text="Couleur principale :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <ColorPicker fx:id="colorPrincipale" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                     
+                     <Label text="Couleur secondaire :" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                     <ColorPicker fx:id="colorSecondaire" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                     
+                     <Label text="Police :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                     <ComboBox fx:id="cmbPolice" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     
+                     <Label text="Taille de police :" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                     <Spinner fx:id="spinTaillePolice" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  </GridPane>
+               </VBox>
+               
+               <!-- Champs Personnalisés -->
+               <VBox spacing="15" styleClass="form-section">
+                  <HBox alignment="CENTER_LEFT" spacing="10">
+                     <Label text="🔧 Champs Personnalisés" styleClass="section-title">
+                        <font>
+                           <Font name="System Bold" size="16.0" />
+                        </font>
+                     </Label>
+                     <Region HBox.hgrow="ALWAYS" />
+                     <Button fx:id="btnAjouterChamp" text="➕ Ajouter Champ" styleClass="btn-secondary" />
+                  </HBox>
+                  
+                  <VBox fx:id="vboxChampsPersonnalises" spacing="10" />
+               </VBox>
+               
+               <!-- Boutons d'Action -->
+               <HBox spacing="15" alignment="CENTER">
+                  <Button fx:id="btnPrevisualiser" text="👁️ Prévisualiser" styleClass="btn-secondary" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnAnnuler" text="❌ Annuler" styleClass="btn-secondary" />
+                  <Button fx:id="btnSauvegarder" text="💾 Sauvegarder" styleClass="btn-primary" />
+               </HBox>
+            </VBox>
+         </ScrollPane>
+      </Tab>
+   </TabPane>
+
+</VBox>

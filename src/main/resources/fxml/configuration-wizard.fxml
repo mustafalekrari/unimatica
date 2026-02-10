@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.unimatic.unimastock.controller.ConfigurationWizardController"
+      spacing="20" styleClass="main-container" prefWidth="600" prefHeight="500">
+   
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+
+   <!-- En-tête -->
+   <VBox spacing="10" alignment="CENTER">
+      <Label text="🚀 Configuration UnimaStock" styleClass="wizard-title">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font>
+      </Label>
+      <Label text="Choisissez l'emplacement de stockage des données" styleClass="wizard-subtitle">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+   </VBox>
+
+   <Separator />
+
+   <!-- Options de stockage -->
+   <VBox spacing="20">
+      <Label text="Mode de Stockage" styleClass="section-title">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      
+      <!-- Mode Local -->
+      <HBox spacing="15" alignment="CENTER_LEFT" styleClass="option-box">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <RadioButton fx:id="rbLocal" text="">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font>
+         </RadioButton>
+         <VBox spacing="5">
+            <Label text="💻 Local (Un seul ordinateur)" styleClass="option-title">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="Base de données stockée localement sur cet ordinateur uniquement" 
+                   styleClass="option-description" wrapText="true" />
+         </VBox>
+      </HBox>
+      
+      <!-- Mode Réseau -->
+      <HBox spacing="15" alignment="CENTER_LEFT" styleClass="option-box">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <RadioButton fx:id="rbReseau" text="">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font>
+         </RadioButton>
+         <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="🌐 Réseau Partagé (Plusieurs ordinateurs)" styleClass="option-title">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="Base de données partagée sur un serveur de fichiers ou NAS" 
+                   styleClass="option-description" wrapText="true" />
+         </VBox>
+      </HBox>
+      
+      <!-- Configuration réseau -->
+      <VBox fx:id="vboxReseau" spacing="10" styleClass="config-section">
+         <padding>
+            <Insets bottom="15.0" left="30.0" right="15.0" top="15.0" />
+         </padding>
+         <Label text="Emplacement du dossier partagé :" styleClass="field-label" />
+         <HBox spacing="10">
+            <TextField fx:id="txtCheminReseau" promptText="\\\\serveur\\partage ou /mnt/partage" 
+                       HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnParcourir" text="📁 Parcourir" styleClass="btn-secondary" />
+         </HBox>
+         <Label text="Exemple: \\\\192.168.1.100\\UnimaStock ou C:\\Partage\\UnimaStock" 
+                styleClass="help-text" />
+      </VBox>
+      
+      <!-- Mode Serveur -->
+      <HBox spacing="15" alignment="CENTER_LEFT" styleClass="option-box">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <RadioButton fx:id="rbServeur" text="">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font>
+         </RadioButton>
+         <VBox spacing="5">
+            <Label text="🗄️ Serveur de Base de Données" styleClass="option-title">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="Connexion à un serveur MySQL/PostgreSQL dédié" 
+                   styleClass="option-description" wrapText="true" />
+         </VBox>
+      </HBox>
+      
+      <!-- Configuration serveur -->
+      <VBox fx:id="vboxServeur" spacing="15" styleClass="config-section">
+         <padding>
+            <Insets bottom="15.0" left="30.0" right="15.0" top="15.0" />
+         </padding>
+         
+         <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            
+            <Label text="Serveur :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtServeurHost" promptText="192.168.1.100" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            
+            <Label text="Port :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtServeurPort" promptText="3306" text="3306" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            
+            <Label text="Base de données :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtBaseDonnees" promptText="unimastock" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            
+            <Label text="Utilisateur :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="txtUtilisateur" promptText="root" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            
+            <Label text="Mot de passe :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <PasswordField fx:id="txtMotDePasse" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+         </GridPane>
+      </VBox>
+   </VBox>
+
+   <Region VBox.vgrow="ALWAYS" />
+
+   <!-- Status et boutons -->
+   <VBox spacing="15">
+      <Label fx:id="lblStatus" text="Sélectionnez un mode de stockage" styleClass="status-label" />
+      
+      <HBox spacing="15" alignment="CENTER">
+         <Button fx:id="btnTester" text="🔍 Tester la Configuration" styleClass="btn-secondary" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button fx:id="btnTerminer" text="✅ Terminer la Configuration" styleClass="btn-primary" />
+      </HBox>
+   </VBox>
+
+</VBox>

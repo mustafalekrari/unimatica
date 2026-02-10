@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.unimatic.unimastock.controller.HistoriqueAchatController"
+            styleClass="main-container">
+    
+    <top>
+        <VBox spacing="15" styleClass="header-section">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Text text="📦 Historique des Achats" styleClass="page-title"/>
+            </HBox>
+            
+            <!-- Barre de recherche et statistiques -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <TextField fx:id="txtRecherche" promptText="🔍 Rechercher (article, fournisseur...)" 
+                          styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                
+                <VBox alignment="CENTER" spacing="3" styleClass="stat-box">
+                    <Text text="Total Achats" styleClass="stat-label"/>
+                    <Text fx:id="lblTotalAchats" text="0 DH" styleClass="stat-value"/>
+                </VBox>
+                
+                <VBox alignment="CENTER" spacing="3" styleClass="stat-box">
+                    <Text text="Nombre" styleClass="stat-label"/>
+                    <Text fx:id="lblNombreAchats" text="0" styleClass="stat-value"/>
+                </VBox>
+                
+                <Button text="🔄 Actualiser" onAction="#actualiser" styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <!-- Table des achats -->
+            <TableView fx:id="tableAchats" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+                    <TableColumn fx:id="colReference" text="Référence" prefWidth="120"/>
+                    <TableColumn fx:id="colNom" text="Article" prefWidth="200"/>
+                    <TableColumn fx:id="colFournisseur" text="Fournisseur" prefWidth="150"/>
+                    <TableColumn fx:id="colQuantite" text="Quantité" prefWidth="100"/>
+                    <TableColumn fx:id="colPrixAchat" text="Prix Unit. (DH)" prefWidth="120"/>
+                    <TableColumn fx:id="colTotal" text="Total (DH)" prefWidth="120"/>
+                    <TableColumn fx:id="colUtilisateur" text="Utilisateur" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

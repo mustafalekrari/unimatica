@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.unimatic.unimastock.controller.StockController"
+      spacing="20" styleClass="main-container">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    
+    <!-- Titre -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📦 État du Stock" styleClass="page-title">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="🔄 Actualiser" onAction="#actualiser" styleClass="btn-primary" />
+    </HBox>
+    
+    <!-- Statistiques Stock uniquement -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label text="📦 Total Articles" styleClass="stat-label">
+                <font>
+                    <Font name="System Bold" size="14.0" />
+                </font>
+            </Label>
+            <Label fx:id="lblTotalArticles" text="0" styleClass="stat-value">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+        </VBox>
+        
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label text="⚠️ Stock Bas" styleClass="stat-label">
+                <font>
+                    <Font name="System Bold" size="14.0" />
+                </font>
+            </Label>
+            <Label fx:id="lblStockBas" text="0" styleClass="stat-value-warning">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+        </VBox>
+        
+        <VBox styleClass="stat-card" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label text="📊 Quantité Totale" styleClass="stat-label">
+                <font>
+                    <Font name="System Bold" size="14.0" />
+                </font>
+            </Label>
+            <Label fx:id="lblQuantiteTotale" text="0" styleClass="stat-value">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+        </VBox>
+    </HBox>
+    
+    <!-- Alertes stock bas -->
+    <VBox spacing="15" VBox.vgrow="ALWAYS">
+        <Label text="⚠️ Alertes - Articles en Stock Bas" styleClass="section-title">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        
+        <TableView fx:id="tableStockBas" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colReference" text="Référence" prefWidth="120.0" />
+                <TableColumn fx:id="colNom" text="Nom de l'Article" prefWidth="250.0" />
+                <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="150.0" />
+                <TableColumn fx:id="colQuantite" text="Quantité Actuelle" prefWidth="120.0" />
+                <TableColumn fx:id="colSeuilMin" text="Seuil Minimum" prefWidth="120.0" />
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="100.0" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+    
+    <!-- Note informative -->
+    <VBox styleClass="info-box" spacing="5">
+        <padding>
+            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+        </padding>
+        <Label text="ℹ️ Information" styleClass="info-title">
+            <font>
+                <Font name="System Bold" size="12.0" />
+            </font>
+        </Label>
+        <Label text="• Les articles en rouge nécessitent un réapprovisionnement urgent" 
+               styleClass="info-text" wrapText="true" />
+        <Label text="• Pour voir les statistiques financières, utilisez le menu 'Statistiques'" 
+               styleClass="info-text" wrapText="true" />
+    </VBox>
+    
+</VBox>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.unimatic.unimastock.controller.ArticlesController"
+      spacing="15">
+    
+    <padding>
+        <Insets top="15" right="20" bottom="15" left="20"/>
+    </padding>
+    
+    <!-- En-tête de la page -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="📦 Gestion des Articles" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblTotalArticles" text="0 articles" styleClass="stat-label"/>
+    </HBox>
+    
+    <!-- Barre d'outils avec espacement amélioré -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <padding>
+            <Insets top="10" right="15" bottom="10" left="15"/>
+        </padding>
+        <Button fx:id="btnAjouter" text="➕ Ajouter" onAction="#ajouterArticle" 
+                styleClass="btn-primary" prefHeight="35"/>
+        <Button fx:id="btnModifier" text="✏️ Modifier" onAction="#modifierArticle" 
+                styleClass="btn-secondary" prefHeight="35"/>
+        <Button fx:id="btnSupprimer" text="🗑️ Supprimer" onAction="#supprimerArticle" 
+                styleClass="btn-danger" prefHeight="35"/>
+        <Separator orientation="VERTICAL"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtRecherche" promptText="🔍 Rechercher..." 
+                   prefWidth="250" prefHeight="35" styleClass="search-field"/>
+        <Button text="🔍" onAction="#rechercher" 
+                styleClass="btn-primary" prefHeight="35"/>
+        <Button text="🔄" onAction="#actualiser" 
+                styleClass="btn-secondary" prefHeight="35"/>
+    </HBox>
+    
+    <!-- Tableau des articles avec espacement -->
+    <TableView fx:id="tableArticles" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colReference" text="Référence" prefWidth="120" minWidth="100"/>
+            <TableColumn fx:id="colNom" text="Nom de l'article" prefWidth="250" minWidth="200"/>
+            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="150" minWidth="120"/>
+            <TableColumn fx:id="colQuantite" text="Quantité" prefWidth="100" minWidth="80"/>
+            <TableColumn fx:id="colPrix" text="Prix Vente (DH)" prefWidth="130" minWidth="110"/>
+            <TableColumn fx:id="colSeuilMin" text="Seuil Min" prefWidth="100" minWidth="80"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="120" minWidth="100"/>
+        </columns>
+    </TableView>
+    
+</VBox>

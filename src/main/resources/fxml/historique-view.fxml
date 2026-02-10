@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.unimatic.unimastock.controller.HistoriqueController"
+      spacing="12">
+    
+    <padding>
+        <Insets top="15" right="20" bottom="15" left="20"/>
+    </padding>
+    
+    <Label text="📋 Historique des Ventes" styleClass="page-title"/>
+    
+    <!-- Statistiques -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="stats-bar">
+        <padding>
+            <Insets top="12" right="15" bottom="12" left="15"/>
+        </padding>
+        <VBox alignment="CENTER" styleClass="stat-card">
+            <Label text="Total Ventes" styleClass="stat-label"/>
+            <Label fx:id="lblTotalVentes" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox alignment="CENTER" styleClass="stat-card">
+            <Label text="Montant Total" styleClass="stat-label"/>
+            <Label fx:id="lblMontantTotal" text="0.00 DH" styleClass="stat-value" 
+                   style="-fx-text-fill: #4CAF50;"/>
+        </VBox>
+    </HBox>
+    
+    <!-- Filtres et recherche -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <padding>
+            <Insets top="10" right="15" bottom="10" left="15"/>
+        </padding>
+        <Label text="Rechercher:"/>
+        <TextField fx:id="txtRecherche" promptText="🔍 Client, téléphone..." 
+                   prefWidth="300" prefHeight="32"/>
+        <Button text="🔍" onAction="#rechercher" 
+                styleClass="btn-primary" prefHeight="32"/>
+        <Button text="🔄" onAction="#actualiser" 
+                styleClass="btn-secondary" prefHeight="32"/>
+    </HBox>
+    
+    <!-- Tableau des ventes -->
+    <TableView fx:id="tableVentes" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="N° Facture" prefWidth="100"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="180"/>
+            <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="110"/>
+            <TableColumn fx:id="colTotal" text="Total (DH)" prefWidth="100"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="180"/>
+        </columns>
+    </TableView>
+    
+</VBox>

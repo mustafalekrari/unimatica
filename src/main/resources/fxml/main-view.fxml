@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.unimatic.unimastock.controller.MainController"
+            stylesheets="@../css/style.css">
+    
+    <!-- En-tête -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="title-bar">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="📦" style="-fx-font-size: 32px;"/>
+                <VBox spacing="2">
+                    <Label text="UnimaStock" styleClass="app-title"/>
+                    <Label text="Gestion de Stock - UNIMATICA" styleClass="app-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="🇲🇦 Casablanca, Maroc" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Menu latéral -->
+    <left>
+        <VBox styleClass="sidebar" spacing="10">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+            
+            <Button fx:id="btnArticles" text="📦 Articles" 
+                    onAction="#showArticles" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnVente" text="🛒 Nouvelle Vente" 
+                    onAction="#showVente" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnHistorique" text="📋 Historique" 
+                    onAction="#showHistorique" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnHistoriqueAchat" text="💰 Historique Achats" 
+                    onAction="#showHistoriqueAchat" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnStock" text="📊 État du Stock" 
+                    onAction="#showStock" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnStatistiques" text="📈 Statistiques" 
+                    onAction="#showStatistiques" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnLogs" text="📊 Logs Admin" 
+                    onAction="#showLogs" styleClass="menu-button menu-button-admin" 
+                    maxWidth="Infinity"/>
+            
+            <Button fx:id="btnConfigFacture" text="⚙️ Config Factures" 
+                    onAction="#showConfigFacture" styleClass="menu-button menu-button-admin" 
+                    maxWidth="Infinity"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Separator/>
+            
+            <Label fx:id="lblUtilisateur" text="👤 Utilisateur" 
+                   styleClass="user-label" wrapText="true"/>
+            
+            <Button text="🚪 Déconnexion" 
+                    onAction="#handleLogout" styleClass="menu-button-logout" 
+                    maxWidth="Infinity"/>
+            
+            <Label text="Version 1.0.0" styleClass="version-label"/>
+        </VBox>
+    </left>
+    
+    <!-- Zone de contenu principale -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </StackPane>
+    </center>
+    
+    <!-- Barre de statut -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Prêt"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="alertLabel" styleClass="alert-label"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.unimatic.unimastock.controller.ConfigurationFactureController"
+      spacing="20" styleClass="main-container">
+   
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+
+   <!-- Titre -->
+   <HBox alignment="CENTER_LEFT" spacing="15">
+      <Label text="⚙️ Configuration des Factures" styleClass="page-title">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label text="👑 Admin uniquement" styleClass="admin-badge" />
+   </HBox>
+
+   <!-- Formulaire de configuration -->
+   <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+      <VBox spacing="25">
+         
+         <!-- Informations Entreprise -->
+         <VBox spacing="15" styleClass="form-section">
+            <Label text="🏢 Informations Entreprise" styleClass="section-title">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="300.0" />
+               </columnConstraints>
+               
+               <Label text="Nom de l'entreprise :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="txtNomEntreprise" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               
+               <Label text="Description :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <TextField fx:id="txtDescription" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               
+               <Label text="Adresse complète :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+               <TextField fx:id="txtAdresse" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            </GridPane>
+         </VBox>
+         
+         <!-- Informations de Contact -->
+         <VBox spacing="15" styleClass="form-section">
+            <Label text="📞 Informations de Contact" styleClass="section-title">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="300.0" />
+               </columnConstraints>
+               
+               <Label text="Responsable :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="txtResponsable" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               
+               <Label text="Téléphone :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <TextField fx:id="txtTelephone" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               
+               <Label text="Fax :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+               <TextField fx:id="txtFax" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               
+               <Label text="Email :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+               <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </GridPane>
+         </VBox>
+         
+         <!-- Informations Légales -->
+         <VBox spacing="15" styleClass="form-section">
+            <Label text="📋 Informations Légales" styleClass="section-title">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="200.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="300.0" />
+               </columnConstraints>
+               
+               <Label text="ICE (Identifiant Commun) :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="txtICE" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               
+               <Label text="RC (Registre Commerce) :" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <TextField fx:id="txtRC" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            </GridPane>
+         </VBox>
+         
+         <!-- Champs Personnalisés -->
+         <VBox spacing="15" styleClass="form-section">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+               <Label text="🔧 Champs Personnalisés" styleClass="section-title">
+                  <font>
+                     <Font name="System Bold" size="16.0" />
+                  </font>
+               </Label>
+               <Region HBox.hgrow="ALWAYS" />
+               <Button text="➕ Ajouter Champ" onAction="#ajouterChampPersonnalise" styleClass="btn-secondary" />
+            </HBox>
+            
+            <VBox fx:id="vboxChampsPersonnalises" spacing="10" />
+            
+            <Label text="💡 Exemples de champs: SIRET, TVA Intracommunautaire, Code APE, etc." 
+                   styleClass="info-text" wrapText="true" style="-fx-font-style: italic; -fx-text-fill: #666;" />
+         </VBox>
+         
+         <!-- Boutons d'action -->
+         <HBox spacing="15" alignment="CENTER">
+            <Button text="🔄 Réinitialiser" onAction="#reinitialiser" styleClass="btn-secondary" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="💾 Sauvegarder" onAction="#sauvegarder" styleClass="btn-primary" />
+         </HBox>
+         
+         <!-- Note d'information -->
+         <VBox spacing="10" styleClass="info-box">
+            <Label text="ℹ️ Information" styleClass="info-title">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="Ces informations apparaîtront sur toutes les factures générées." styleClass="info-text" wrapText="true" />
+            <Label text="Modifiez ces champs selon les informations réelles de votre entreprise." styleClass="info-text" wrapText="true" />
+         </VBox>
+      </VBox>
+   </ScrollPane>
+
+</VBox>

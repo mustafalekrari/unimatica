@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.unimatic.unimastock.controller.LoginController"
+            styleClass="login-container">
+    
+    <center>
+        <VBox alignment="CENTER" spacing="25" styleClass="login-box">
+            <padding>
+                <Insets top="40" right="50" bottom="40" left="50"/>
+            </padding>
+            
+            <!-- Logo et titre -->
+            <VBox alignment="CENTER" spacing="10">
+                <Text text="📦" styleClass="login-logo"/>
+                <Text text="UNIMATICA" styleClass="login-title"/>
+                <Text text="UnimaStock - Gestion de Stock" styleClass="login-subtitle"/>
+                <Text text="Casablanca, Maroc" styleClass="login-location"/>
+            </VBox>
+            
+            <!-- Formulaire -->
+            <VBox spacing="15" styleClass="login-form">
+                <VBox spacing="5">
+                    <Label text="Nom d'utilisateur" styleClass="login-label"/>
+                    <TextField fx:id="txtUsername" promptText="Entrez votre nom d'utilisateur" 
+                               styleClass="login-input"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Mot de passe" styleClass="login-label"/>
+                    <PasswordField fx:id="txtPassword" promptText="Entrez votre mot de passe" 
+                                   styleClass="login-input"
+                                   onAction="#handleLogin"/>
+                </VBox>
+                
+                <Label fx:id="lblError" styleClass="login-error" visible="false"/>
+            </VBox>
+            
+            <!-- Boutons -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="Se connecter" onAction="#handleLogin" 
+                        styleClass="btn-primary" prefWidth="200"/>
+            </HBox>
+            
+            <!-- Info masquée pour la version client -->
+            <!-- Les identifiants seront fournis séparément au client -->
+        </VBox>
+    </center>
+</BorderPane>
