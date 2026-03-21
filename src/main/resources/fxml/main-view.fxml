@@ -58,6 +58,10 @@
                     onAction="#showStatistiques" styleClass="menu-button" 
                     maxWidth="Infinity"/>
             
+            <Button fx:id="btnGestionIntelligente" text="🤖 Gestion Intelligente" 
+                    onAction="#showGestionIntelligente" styleClass="menu-button" 
+                    maxWidth="Infinity"/>
+            
             <Button fx:id="btnLogs" text="📊 Logs Admin" 
                     onAction="#showLogs" styleClass="menu-button menu-button-admin" 
                     maxWidth="Infinity"/>

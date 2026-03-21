@@ -1104,3 +1104,172 @@
     -fx-text-fill: #d32f2f;
     -fx-font-weight: bold;
 }
+
+/* ===== STYLES POUR GESTION INTELLIGENTE DU STOCK ===== */
+
+/* Conteneur principal */
+.main-container {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Conteneur des onglets */
+.tab-content {
+    -fx-background-color: white;
+}
+
+/* Sous-titre de section */
+.section-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #757575;
+    -fx-font-style: italic;
+}
+
+/* Conteneur de statistiques */
+.stats-container {
+    -fx-background-color: #F8F9FA;
+    -fx-padding: 20px;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+/* Cartes de statistiques pour alertes */
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+    -fx-min-width: 150px;
+    -fx-pref-width: 150px;
+    -fx-padding: 20px;
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 12, 0, 0, 4);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Labels de statistiques */
+.stat-label-small {
+    -fx-font-size: 12px;
+    -fx-text-fill: #757575;
+    -fx-font-weight: 600;
+}
+
+.stat-value-small {
+    -fx-font-size: 20px;
+    -fx-text-fill: #2196F3;
+    -fx-font-weight: bold;
+}
+
+/* Texte d'aide */
+.hint-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9E9E9E;
+    -fx-font-style: italic;
+}
+
+/* Styles pour les cellules de tableau avec couleurs conditionnelles */
+.table-cell-critical {
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+}
+
+.table-cell-urgent {
+    -fx-text-fill: #f57c00;
+    -fx-font-weight: bold;
+}
+
+.table-cell-attention {
+    -fx-text-fill: #fbc02d;
+}
+
+.table-cell-normal {
+    -fx-text-fill: #388e3c;
+}
+
+/* Styles pour les tendances */
+.tendance-hausse {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+}
+
+.tendance-baisse {
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+}
+
+.tendance-stable {
+    -fx-text-fill: #757575;
+}
+
+/* Amélioration des tooltips pour les recommandations */
+.tooltip {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-wrap-text: true;
+    -fx-max-width: 400px;
+}
+
+/* Styles pour les ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #BDBDBD;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 2px;
+}
+
+/* Animation pour les lignes de tableau */
+.table-row-cell {
+    -fx-transition: all 0.2s ease;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #E3F2FD;
+    -fx-cursor: hand;
+}
+
+/* Styles pour les onglets */
+.tab-pane {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.tab {
+    -fx-background-color: #F5F5F5;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+    -fx-text-fill: #2196F3;
+}
+
+.tab:hover {
+    -fx-background-color: #E3F2FD;
+}
+
+/* Styles pour les séparateurs */
+.separator .line {
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px 0 0 0;
+}

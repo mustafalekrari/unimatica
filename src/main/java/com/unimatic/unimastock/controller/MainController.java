@@ -116,6 +116,12 @@ public class MainController {
     }
     
     @FXML
+    private void showGestionIntelligente() {
+        loadView("/fxml/gestion-intelligente-view.fxml");
+        statusLabel.setText("Gestion intelligente du stock");
+    }
+    
+    @FXML
     private void showEditeurFactures() {
         if (SessionManager.getInstance().isAdmin()) {
             loadView("/fxml/editeur-modele-facture.fxml");
